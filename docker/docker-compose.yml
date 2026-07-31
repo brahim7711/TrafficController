@@ -1,0 +1,78 @@
+version: "3.9"
+
+services:
+
+  kafka:
+
+    # Imagen oficial de Apache Kafka
+    image: apache/kafka:4.1.1
+
+    # Nombre fijo del contenedor
+    container_name: kafka
+
+    # Reinicia automáticamente salvo que lo paremos manualmente
+    restart: unless-stopped
+
+    ports:
+
+      # Puerto que utilizarán nuestras aplicaciones Java
+      - "9092:9092"
+
+    environment:
+
+      # Activamos el modo KRaft (sin ZooKeeper)
+      KAFKA_PROCESS_ROLES: broker,controller
+
+      # Identificador único del nodo
+      KAFKA_NODE_ID: 1
+
+      # Dirección donde escucha Kafka
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+
+      # Dirección que anunciará a los clientes
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+
+      # Listener utilizado por el Controller
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+
+      # Clúster de un único nodo
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+
+      # Nombre del listener para tráfico entre brokers
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+
+      # Protocolo de seguridad de cada listener
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+
+      # Factor de replicación (1 porque solo hay un broker)
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+      # Réplicas para transacciones
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+
+      # ISR mínimo requerido
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+
+      # Identificador único del clúster KRaft
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+
+    volumes:
+
+      # Persistencia de los datos de Kafka
+      - kafka-data:/var/lib/kafka/data
+
+    networks:
+
+      # Red privada del proyecto
+      - bigdata-network
+
+volumes:
+
+  # Volumen persistente para Kafka
+  kafka-data:
+
+networks:
+
+  # Red donde se comunicarán todos los servicios
+  bigdata-network:
+    driver: bridge

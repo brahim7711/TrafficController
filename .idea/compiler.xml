@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="traffic-producer" />
+        <module name="traffic-dashboard" />
+        <module name="traffic-common" />
+        <module name="traffic-stream" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="traffic-producer (1)" target="1.8" />
+      <module name="traffic-producer (2)" target="21" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

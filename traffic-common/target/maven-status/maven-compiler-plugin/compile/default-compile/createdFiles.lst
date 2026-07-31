@@ -1,0 +1,6 @@
+com/hrameeb/bigdata/model/TrafficIncident.class
+com/hrameeb/bigdata/model/Road.class
+com/hrameeb/bigdata/model/TrafficEvent.class
+com/hrameeb/bigdata/model/Coordinate.class
+com/hrameeb/bigdata/Main.class
+com/hrameeb/bigdata/model/IncidentType.class

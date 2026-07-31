@@ -1,0 +1,3 @@
+com/hrameeb/bigdata/service/ProducerService.class
+com/hrameeb/bigdata/config/KafkaProducerConfig.class
+com/hrameeb/bigdata/Main.class

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.hrameeb.bigdata</groupId>
+    <artifactId>bigdata-trafico</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+
+    <!-- Este proyecto solo agrupa módulos -->
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>traffic-common</module>
+        <module>traffic-dashboard</module>
+        <module>traffic-producer</module>
+        <module>traffic-stream</module>
+    </modules>
+
+    <properties>
+
+        <!-- Versión de Java -->
+        <java.version>21</java.version>
+
+        <!-- Compilador -->
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Versiones de librerías -->
+        <jackson.version>2.20.0</jackson.version>
+        <kafka.version>3.5.1</kafka.version>
+        <spark.version>3.5.6</spark.version>
+        <spring.boot.version>3.5.4</spring.boot.version>
+
+    </properties>
+
+    <dependencyManagement>
+
+        <dependencies>
+
+            <!-- Jackson -->
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <!-- Kafka -->
+            <dependency>
+                <groupId>org.apache.kafka</groupId>
+                <artifactId>kafka-clients</artifactId>
+                <version>${kafka.version}</version>
+            </dependency>
+
+            <!-- Spark -->
+            <dependency>
+                <groupId>org.apache.spark</groupId>
+                <artifactId>spark-sql_2.12</artifactId>
+                <version>${spark.version}</version>
+            </dependency>
+
+        </dependencies>
+
+    </dependencyManagement>
+
+</project>
