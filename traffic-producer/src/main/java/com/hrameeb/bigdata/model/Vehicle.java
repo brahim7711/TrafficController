@@ -74,8 +74,7 @@ public class Vehicle {
     public void move() {
 
         // Variación de velocidad (-2 a +2 km/h)
-        speed += rnd.nextInt(5) - 2;
-
+        if (speed!=0) speed += rnd.nextInt(5) - 2;
         // Limitar velocidad
         if (speed < 0) {
             speed = 0;

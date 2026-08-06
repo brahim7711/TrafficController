@@ -15,7 +15,7 @@ import java.util.concurrent.TimeoutException;
 public class Main {
     public static void main(String[] args) {
         SparkSession spark = SparkConfig.createSparkSession();
-        System.out.println(spark.version());
+        spark.sparkContext().setLogLevel("ERROR");
         KafkaConsumerService consumer = new KafkaConsumerService();
         try {
             consumer.start(spark);

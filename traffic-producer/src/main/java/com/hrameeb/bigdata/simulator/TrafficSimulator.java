@@ -30,7 +30,7 @@ public class TrafficSimulator {
             new Coordinate(41.61680, 0.92070), 72, 45, "Road1");
 
     Vehicle vehicle4 = new Vehicle("Vehiculo4", VehicleType.TRUCK,
-            new Coordinate(41.61720, 0.92110), 68, 45, "Road1");
+            new Coordinate(41.61720, 0.92110), 68, 45, "Road2");
 
     Vehicle vehicle5 = new Vehicle("Vehiculo5", VehicleType.BUS,
             new Coordinate(41.61760, 0.92155), 65, 45, "Road1");
@@ -39,7 +39,7 @@ public class TrafficSimulator {
             new Coordinate(41.61800, 0.92200), 90, 50, "Road1");
 
     Vehicle vehicle7 = new Vehicle("Vehiculo7", VehicleType.AMBULANCE,
-            new Coordinate(41.61840, 0.92250), 110, 45, "Road1");
+            new Coordinate(41.61840, 0.92250), 110, 45, "Road2");
 
     Vehicle vehicle8 = new Vehicle("Vehiculo8", VehicleType.CAR,
             new Coordinate(41.61880, 0.92300), 82, 40, "Road1");
@@ -54,9 +54,11 @@ public class TrafficSimulator {
             vehicle7,
             vehicle8
     );
-
+    int contador = 0 ;
     public void startSimulation() {
 
+
+        for (int i = 0; i < 15; i++) {
 
 
 
@@ -64,6 +66,9 @@ public class TrafficSimulator {
 
             vehicle.move();
 
+            if (contador> 8){
+                vehicle.setSpeed((vehicle.getSpeed() * 0.20));
+            }
             TrafficEvent event = vehicle.toTrafficEvent();
             ObjectMapper mapper = new ObjectMapper();
             try {
@@ -72,10 +77,16 @@ public class TrafficSimulator {
             } catch (JsonProcessingException e) {
                 throw new RuntimeException(e);
             }
-
+            contador ++;
 
         }
 
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
 
